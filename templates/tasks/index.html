@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Task Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">✦ AI Task Manager</div>
+  <div class="nav-actions">
+    <span class="nav-user">Hello, <strong id="nav-username"></strong></span>
+    <button class="btn btn-ghost btn-sm" id="logout-btn">Log out</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-total">—</div>
+      <div class="stat-label">Total tasks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-done">—</div>
+      <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-pending">—</div>
+      <div class="stat-label">Pending</div>
+    </div>
+  </div>
+
+  <!-- Add task -->
+  <div class="add-panel">
+    <h2>Add new task</h2>
+    <div id="add-alert" class="alert" style="display:none"></div>
+    <form id="add-form">
+      <div class="form-row">
+        <input type="text" id="task-title" placeholder="Task title…" required autocomplete="off">
+      </div>
+      <div class="form-row">
+        <textarea id="task-desc" placeholder="Optional description…" rows="2"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit" id="add-btn">✦ Add with AI</button>
+    </form>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <input type="text" id="search-input" placeholder="Search tasks…">
+    <select id="status-filter">
+      <option value="">All statuses</option>
+      <option value="todo">To Do</option>
+      <option value="in_progress">In Progress</option>
+      <option value="done">Done</option>
+    </select>
+    <select id="priority-filter">
+      <option value="">All priorities</option>
+      <option value="urgent">Urgent</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+  </div>
+
+  <!-- Task list -->
+  <div class="task-list" id="task-list">
+    <div class="empty-state">
+      <div class="icon">📋</div>
+      <p>Loading tasks…</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

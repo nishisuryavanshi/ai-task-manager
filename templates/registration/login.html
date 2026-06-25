@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AI Task Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>✦ Welcome back</h1>
+    <p class="sub">Log in to your AI Task Manager</p>
+
+    <div id="alert" class="alert alert-error" style="display:none"></div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" autocomplete="username" placeholder="your username">
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="login-btn">Log in</button>
+
+    <div class="auth-link">
+      Don't have an account? <a href="/register/">Register</a>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/api.js' %}"></script>
+<script>
+  // If already logged in, go home
+  if (localStorage.getItem('access_token')) window.location.href = '/';
+
+  document.getElementById('login-btn').addEventListener('click', async () => {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('login-btn');
+    const alert    = document.getElementById('alert');
+
+    if (!username || !password) {
+      alert.textContent = 'Please enter username and password.';
+      alert.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Logging in…';
+
+    const [ok, data] = await API.login(username, password);
+    if (ok) {
+      localStorage.setItem('access_token', data.access);
+      localStorage.setItem('refresh_token', data.refresh);
+      window.location.href = '/';
+    } else {
+      alert.textContent = 'Invalid username or password.';
+      alert.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Log in';
+    }
+  });
+
+  // Allow Enter key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('login-btn').click();
+  });
+</script>
+</body>
+</html>

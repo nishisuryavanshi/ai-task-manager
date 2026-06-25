@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — AI Task Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>✦ Create account</h1>
+    <p class="sub">Start managing tasks with AI assistance</p>
+
+    <div id="alert" class="alert" style="display:none"></div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" autocomplete="username" placeholder="choose a username">
+    </div>
+    <div class="form-group">
+      <label for="email">Email <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="new-password" placeholder="at least 6 characters">
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="reg-btn">Create account</button>
+
+    <div class="auth-link">
+      Already have an account? <a href="/login/">Log in</a>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/api.js' %}"></script>
+<script>
+  document.getElementById('reg-btn').addEventListener('click', async () => {
+    const username = document.getElementById('username').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('reg-btn');
+    const alertEl  = document.getElementById('alert');
+
+    if (!username || !password) {
+      alertEl.className = 'alert alert-error';
+      alertEl.textContent = 'Username and password are required.';
+      alertEl.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Creating account…';
+
+    const [ok, data] = await API.register(username, email, password);
+    if (ok) {
+      alertEl.className = 'alert alert-success';
+      alertEl.textContent = 'Account created! Redirecting to login…';
+      alertEl.style.display = 'block';
+      setTimeout(() => window.location.href = '/login/', 1200);
+    } else {
+      const msg = data.username ? data.username[0] : (data.password ? data.password[0] : 'Registration failed.');
+      alertEl.className = 'alert alert-error';
+      alertEl.textContent = msg;
+      alertEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Create account';
+    }
+  });
+</script>
+</body>
+</html>
